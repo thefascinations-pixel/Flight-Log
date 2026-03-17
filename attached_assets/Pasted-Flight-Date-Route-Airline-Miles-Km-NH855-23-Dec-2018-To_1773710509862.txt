@@ -1,0 +1,38 @@
+Flight	Date	Route	Airline	Miles	Km
+NH855	23 Dec 2018	Tokyo (HND) → Jakarta (CGK)	ANA	3,613	5,813
+NH804	02 Jan 2019	Singapore (SIN) → Tokyo (NRT)	ANA	3,291	5,296
+NH843	15 Mar 2019	Tokyo (HND) → Singapore (SIN)	ANA	3,291	5,296
+NH802	18 Mar 2019	Singapore (SIN) → Tokyo (NRT)	ANA	3,291	5,296
+NH10	30 May 2019	Tokyo (NRT) → New York (JFK)	ANA	6,730	10,830
+NH9	07 Jun 2019	New York (JFK) → Tokyo (NRT)	ANA	6,730	10,830
+NH871	08 Feb 2021	Tokyo (HND) → Jakarta (CGK)	ANA	3,613	5,813
+NH872	26 Feb 2021	Jakarta (CGK) → Tokyo (HND)	ANA	3,613	5,813
+N/A	5 Jun 2022	Tokyo (NRT) → Paris (CDG)	—	6,048	9,734
+N/A	07 Jun 2022	Paris (CDG) → Split (SPU)	—	758	1,219
+N/A	10 Jun 2022	Split (SPU) → Paris (CDG)	—	758	1,219
+N/A	11 Jun 2022	Paris (CDG) → Tokyo (NRT)	—	6,048	9,734
+AI307	18 Jun 2024	Tokyo (NRT) → New Delhi (DEL)	Air India	3,656	5,886
+AI306	23 Jun 2024	New Delhi (DEL) → Tokyo (NRT)	Air India	3,656	5,886
+NH215	26 Nov 2024	Tokyo (HND) → Paris (CDG)	ANA	6,194	9,968
+NH216	2024-12-06	Paris (CDG) → Tokyo (HND)	ANA	6,194	9,968
+NH203	2025-02-09	Tokyo (HND) → Frankfurt (FRA)	ANA	5,928	9,546
+NH6169	2025-02-10	Frankfurt (FRA) → Brussels (BRU)	ANA (codeshare)	194	312
+NH6170	2025-02-14	Brussels (BRU) → Frankfurt (FRA)	ANA (codeshare)	194	312
+NH224	2025-02-14	Frankfurt (FRA) → Tokyo (HND)	ANA	5,928	9,546
+QR809	2025-05-19	Tokyo (NRT) → Doha (DOH)	Qatar Airways	5,160	8,300
+QR137	2025-05-20	Doha (DOH) → Barcelona (BCN)	Qatar Airways	3,020	4,860
+QR146	2025-05-23	Barcelona (BCN) → Doha (DOH)	Qatar Airways	3,020	4,860
+QR806	2025-05-24	Doha (DOH) → Tokyo (NRT)	Qatar Airways	5,160	8,300
+NH855	2025-01-27	Tokyo (HND) → Jakarta (CGK)	ANA	3,613	5,813
+NH872	2025-02-04	Jakarta (CGK) → Tokyo (HND)	ANA	3,613	5,813
+AF187	2025-08-22	Tokyo (HND) → Paris (CDG)	Air France	6,194	9,968
+AF274	2025-08-31	Paris (CDG) → Tokyo (HND)	Air France	6,194	9,968
+PR427	2025-10-10	Tokyo (NRT) → Manila (MNL)	Philippine Airlines	1,861	2,995
+PR538	2025-10-13	Bali (DPS) → Manila (MNL)	Philippine Airlines	1,675	2,695
+SQ11	2025-11-16	Tokyo (NRT) → Singapore (SIN)	Singapore Airlines	3,312	5,332
+SQ12	2025-11-20	Singapore (SIN) → Tokyo (NRT)	Singapore Airlines	3,312	5,332
+JL45	2025-11-25	Tokyo (HND) → Paris (CDG)	Japan Airlines	6,194	9,968
+JL46	2025-12-06	Paris (CDG) → Tokyo (HND)	Japan Airlines	6,194	9,968
+NH855	2026-01-12	Tokyo (HND) → Jakarta (CGK)	ANA	3,613	5,813
+NH856	2026-01-22	Jakarta (CGK) → Tokyo (HND)	ANA	3,613	5,813
+JL 46	2025-12-06	Paris (CDG) → Tokyo (HND)	Japan Airlines	6,194	9,968

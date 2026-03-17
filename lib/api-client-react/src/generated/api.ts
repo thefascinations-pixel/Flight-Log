@@ -13,7 +13,7 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type { Flight, FlightStats, HealthStatus } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +92,156 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all flight records
+ * @summary Get all flights
+ */
+export const getGetFlightsUrl = () => {
+  return `/api/flights`;
+};
+
+export const getFlights = async (options?: RequestInit): Promise<Flight[]> => {
+  return customFetch<Flight[]>(getGetFlightsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetFlightsQueryKey = () => {
+  return [`/api/flights`] as const;
+};
+
+export const getGetFlightsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getFlights>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getFlights>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetFlightsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlights>>> = ({
+    signal,
+  }) => getFlights({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getFlights>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetFlightsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getFlights>>
+>;
+export type GetFlightsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get all flights
+ */
+
+export function useGetFlights<
+  TData = Awaited<ReturnType<typeof getFlights>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getFlights>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetFlightsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns aggregated flight statistics
+ * @summary Get flight statistics
+ */
+export const getGetFlightStatsUrl = () => {
+  return `/api/flights/stats`;
+};
+
+export const getFlightStats = async (
+  options?: RequestInit,
+): Promise<FlightStats> => {
+  return customFetch<FlightStats>(getGetFlightStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetFlightStatsQueryKey = () => {
+  return [`/api/flights/stats`] as const;
+};
+
+export const getGetFlightStatsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getFlightStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getFlightStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetFlightStatsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlightStats>>> = ({
+    signal,
+  }) => getFlightStats({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getFlightStats>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetFlightStatsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getFlightStats>>
+>;
+export type GetFlightStatsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get flight statistics
+ */
+
+export function useGetFlightStats<
+  TData = Awaited<ReturnType<typeof getFlightStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getFlightStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetFlightStatsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: flights
+    description: Flight data operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,34 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /flights:
+    get:
+      operationId: getFlights
+      tags: [flights]
+      summary: Get all flights
+      description: Returns all flight records
+      responses:
+        "200":
+          description: List of flights
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Flight"
+  /flights/stats:
+    get:
+      operationId: getFlightStats
+      tags: [flights]
+      summary: Get flight statistics
+      description: Returns aggregated flight statistics
+      responses:
+        "200":
+          description: Flight statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlightStats"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +63,128 @@ components:
           type: string
       required:
         - status
-
+    Flight:
+      type: object
+      properties:
+        flight:
+          type: string
+        date:
+          type: string
+        origin:
+          type: string
+        originCode:
+          type: string
+        destination:
+          type: string
+        destinationCode:
+          type: string
+        airline:
+          type: string
+        miles:
+          type: number
+        km:
+          type: number
+        year:
+          type: integer
+      required:
+        - flight
+        - date
+        - origin
+        - originCode
+        - destination
+        - destinationCode
+        - airline
+        - miles
+        - km
+        - year
+    FlightStats:
+      type: object
+      properties:
+        totalFlights:
+          type: integer
+        totalMiles:
+          type: number
+        totalKm:
+          type: number
+        uniqueDestinations:
+          type: integer
+        uniqueAirlines:
+          type: integer
+        flightsByYear:
+          type: array
+          items:
+            $ref: "#/components/schemas/YearStat"
+        flightsByAirline:
+          type: array
+          items:
+            $ref: "#/components/schemas/AirlineStat"
+        topRoutes:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteStat"
+        milesByMonth:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthStat"
+      required:
+        - totalFlights
+        - totalMiles
+        - totalKm
+        - uniqueDestinations
+        - uniqueAirlines
+        - flightsByYear
+        - flightsByAirline
+        - topRoutes
+        - milesByMonth
+    YearStat:
+      type: object
+      properties:
+        year:
+          type: integer
+        flights:
+          type: integer
+        miles:
+          type: number
+      required:
+        - year
+        - flights
+        - miles
+    AirlineStat:
+      type: object
+      properties:
+        airline:
+          type: string
+        flights:
+          type: integer
+        miles:
+          type: number
+      required:
+        - airline
+        - flights
+        - miles
+    RouteStat:
+      type: object
+      properties:
+        route:
+          type: string
+        flights:
+          type: integer
+        miles:
+          type: number
+      required:
+        - route
+        - flights
+        - miles
+    MonthStat:
+      type: object
+      properties:
+        month:
+          type: string
+        miles:
+          type: number
+        flights:
+          type: integer
+      required:
+        - month
+        - miles
+        - flights

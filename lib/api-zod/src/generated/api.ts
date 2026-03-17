@@ -14,3 +14,61 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns all flight records
+ * @summary Get all flights
+ */
+export const GetFlightsResponseItem = zod.object({
+  flight: zod.string(),
+  date: zod.string(),
+  origin: zod.string(),
+  originCode: zod.string(),
+  destination: zod.string(),
+  destinationCode: zod.string(),
+  airline: zod.string(),
+  miles: zod.number(),
+  km: zod.number(),
+  year: zod.number(),
+});
+export const GetFlightsResponse = zod.array(GetFlightsResponseItem);
+
+/**
+ * Returns aggregated flight statistics
+ * @summary Get flight statistics
+ */
+export const GetFlightStatsResponse = zod.object({
+  totalFlights: zod.number(),
+  totalMiles: zod.number(),
+  totalKm: zod.number(),
+  uniqueDestinations: zod.number(),
+  uniqueAirlines: zod.number(),
+  flightsByYear: zod.array(
+    zod.object({
+      year: zod.number(),
+      flights: zod.number(),
+      miles: zod.number(),
+    }),
+  ),
+  flightsByAirline: zod.array(
+    zod.object({
+      airline: zod.string(),
+      flights: zod.number(),
+      miles: zod.number(),
+    }),
+  ),
+  topRoutes: zod.array(
+    zod.object({
+      route: zod.string(),
+      flights: zod.number(),
+      miles: zod.number(),
+    }),
+  ),
+  milesByMonth: zod.array(
+    zod.object({
+      month: zod.string(),
+      miles: zod.number(),
+      flights: zod.number(),
+    }),
+  ),
+});

@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./airlineStat";
+export * from "./flight";
+export * from "./flightStats";
 export * from "./healthStatus";
+export * from "./monthStat";
+export * from "./routeStat";
+export * from "./yearStat";

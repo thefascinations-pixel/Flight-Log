@@ -8,3 +8,52 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Flight {
+  flight: string;
+  date: string;
+  origin: string;
+  originCode: string;
+  destination: string;
+  destinationCode: string;
+  airline: string;
+  miles: number;
+  km: number;
+  year: number;
+}
+
+export interface YearStat {
+  year: number;
+  flights: number;
+  miles: number;
+}
+
+export interface AirlineStat {
+  airline: string;
+  flights: number;
+  miles: number;
+}
+
+export interface RouteStat {
+  route: string;
+  flights: number;
+  miles: number;
+}
+
+export interface MonthStat {
+  month: string;
+  miles: number;
+  flights: number;
+}
+
+export interface FlightStats {
+  totalFlights: number;
+  totalMiles: number;
+  totalKm: number;
+  uniqueDestinations: number;
+  uniqueAirlines: number;
+  flightsByYear: YearStat[];
+  flightsByAirline: AirlineStat[];
+  topRoutes: RouteStat[];
+  milesByMonth: MonthStat[];
+}
